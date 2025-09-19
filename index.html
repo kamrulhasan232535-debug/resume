@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamrul Hasan - Web Developer Resume</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; }
+    :root {
+      --primary-color:#2c3e50; --secondary-color:#4a6491;
+      --accent-color:#3498db; --light-bg:#f5f7fa;
+      --dark-text:#333; --light-text:#7a8ca5;
+    }
+    body { background:var(--light-bg); font-size:12px; line-height:1.5; }
+    .container { max-width:800px; margin:0 auto; padding:15px; }
+    header {
+      background:linear-gradient(135deg,var(--primary-color),var(--secondary-color));
+      color:#fff; padding:18px; text-align:center;
+      border-radius:6px 6px 0 0; margin-bottom:12px; position:relative;
+    }
+    .action-buttons { position:absolute; top:10px; right:10px; display:flex; gap:6px; }
+    .action-btn { background:rgba(255,255,255,0.2); border:none; color:#fff; padding:4px 8px; font-size:11px; border-radius:4px; cursor:pointer; }
+    h1 { font-size:1.6rem; margin-bottom:4px; }
+    .title { font-size:1rem; }
+    .contact-info { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:8px; font-size:11px; }
+    .contact-item { display:flex; gap:4px; }
+    .contact-item a { color:#fff; text-decoration:none; }
+    .contact-item a:hover { text-decoration:underline; }
+    section {
+      background:#fff; padding:10px; margin-bottom:10px;
+      border-radius:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1);
+    }
+    h2 { font-size:1.1rem; margin-bottom:6px; border-bottom:1px solid var(--secondary-color); padding-bottom:3px; color:var(--primary-color); }
+    .skills-container { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:6px; }
+    .skill-item { background:#f0f4f8; padding:3px 6px; border-radius:8px; font-size:0.75rem; display:inline-block; margin:2px; }
+    .problem-solving { display:flex; gap:8px; flex-wrap:wrap; }
+    .platform { flex:1; min-width:140px; background:#f8f9fa; padding:6px; font-size:0.75rem; border-left:2px solid var(--accent-color); }
+    .project { margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid #eee; }
+    .project:last-child { border:none; margin:0; }
+    .project-title { font-size:0.95rem; font-weight:bold; }
+    .project-date { font-size:0.75rem; color:var(--light-text); margin-bottom:4px; }
+    .project-description { font-size:0.8rem; margin-bottom:5px; }
+    .project-description ul { margin-left:15px; }
+    .tech-item { font-size:0.7rem; background:#e3eaf3; padding:2px 6px; border-radius:8px; margin-right:4px; }
+    .project-links { margin-top:5px; }
+    .project-links a { font-size:0.75rem; color:var(--secondary-color); text-decoration:none; margin-right:8px; border:1px solid var(--secondary-color); padding:3px 6px; border-radius:4px; }
+    .project-links a:hover { background:var(--secondary-color); color:#fff; }
+    .education-title { font-weight:bold; font-size:0.9rem; }
+    footer { text-align:center; font-size:0.7rem; margin-top:5px; color:var(--light-text); }
+
+    /* Print A4 Fit */
+    @page { size:A4; margin:8mm; }
+    @media print {
+      .action-buttons { display:none; }
+      section { box-shadow:none; border:1px solid #eee; page-break-inside:avoid; }
+    }
+    #resume-content { transform:scale(0.9); transform-origin:top center; }
+  </style>
+</head>
+<body>
+  <div class="container" id="resume-content">
+    <header>
+      <div class="action-buttons">
+        <button class="action-btn" id="download-pdf"><i class="fas fa-download"></i> PDF</button>
+        <button class="action-btn" id="print-resume"><i class="fas fa-print"></i> Print</button>
+      </div>
+      <h1>Kamrul Hasan</h1>
+      <div class="title">Full Stack Web Developer</div>
+      <div class="contact-info">
+        <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:kamrulhasan232535@gmail.com">kamrulhasan232535@gmail.com</a></div>
+        <div class="contact-item"><i class="fas fa-phone"></i> <a href="tel:+8801816008035">01816008035</a></div>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</div>
+        <div class="contact-item"><i class="fab fa-github"></i> <a href="https://github.com/kamrulhasan232535" target="_blank">github.com/kamrulhasan232535</a></div>
+      </div>
+    </header>
+
+    <section>
+      <h2><i class="fas fa-user"></i> Summary</h2>
+      <p>Enthusiastic full-stack web developer with strong foundations in <b>frontend and backend technologies</b>. Skilled in building scalable, responsive, and user-friendly applications using modern frameworks. Passionate about <b>problem-solving, clean code practices, and continuous learning</b>. Experienced in collaborating on projects that improve user experience and deliver real-world impact. Seeking opportunities to contribute technical expertise and creativity to innovative teams.</p>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-code"></i> Skills</h2>
+      <div class="skills-container">
+        <div><strong>Languages:</strong> <div class="skill-item">C</div> <div class="skill-item">C++</div> <div class="skill-item">Java</div> <div class="skill-item">Python</div> <div class="skill-item">JS</div> <div class="skill-item">PHP</div></div>
+        <div><strong>Web:</strong> <div class="skill-item">HTML5</div> <div class="skill-item">CSS3</div> <div class="skill-item">Node.js</div> <div class="skill-item">Express</div> <div class="skill-item">React</div></div>
+        <div><strong>DB:</strong> <div class="skill-item">SQL</div> <div class="skill-item">MySQL</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-brain"></i> Problem Solving</h2>
+      <div class="problem-solving">
+        <div class="platform"><b>Codeforces:</b> <a href="https://codeforces.com/profile/nbkhasan01816008035" target="_blank">nbkhasan01816008035</a></div>
+        <div class="platform"><b>LeetCode:</b> <a href="https://leetcode.com/kamrul35" target="_blank">kamrul35</a></div>
+        <div class="platform"><b>Others:</b> Dimik Oj, CodeChef, Beecrowd</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+      <div class="project">
+        <div class="project-title">Bondhu Book</div>
+        <div class="project-date">Jul–Aug 2023</div>
+        <div class="project-description">
+          <ul>
+            <li>Developed a social networking platform with user profiles, friend requests, newsfeed, likes & comments.</li>
+            <li>Implemented secure login system and dynamic content updates using PHP & MySQL.</li>
+            <li>Designed a clean UI for smooth user experience with responsive layouts.</li>
+          </ul>
+        </div>
+        <div class="tech-item">PHP</div> <div class="tech-item">MySQL</div> <div class="tech-item">JavaScript</div>
+        <div class="project-links">
+          <a href="https://github.com/kamrulhasan232535-debug/Bondhu_Book" target="_blank"><i class="fab fa-github"></i> Code</a>
+          <a href="https://bondhubook.gamer.gd/" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
+        </div>
+      </div>
+      <div class="project">
+        <div class="project-title">Ludu King</div>
+        <div class="project-date">May–Jun 2023</div>
+        <div class="project-description">
+          <ul>
+            <li>Created a multiplayer Ludo game playable directly on browser.</li>
+            <li>Implemented dice rolling, turn-based mechanics, and win logic using JavaScript.</li>
+            <li>Deployed the project on Netlify for free online access.</li>
+          </ul>
+        </div>
+        <div class="tech-item">HTML</div> <div class="tech-item">CSS</div> <div class="tech-item">JavaScript</div>
+        <div class="project-links">
+          <a href="https://github.com/kamrulhasan232535-debug/ludu_King" target="_blank"><i class="fab fa-github"></i> Code</a>
+          <a href="http://ludukingbykamrul.netlify.app" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+      <div class="education-title">B.Sc. in Computer Science</div>
+      <div>Presidency University, Dhaka</div>
+    </section>
+
+    <footer>Updated: June 2023</footer>
+  </div>
+
+  <script>
+    document.getElementById('print-resume').addEventListener('click',()=>window.print());
+    document.getElementById('download-pdf').addEventListener('click',function(){
+      const element=document.getElementById('resume-content');
+      const opt={
+        margin:[5,5,5,5],
+        filename:'Kamrul_Hasan_Resume.pdf',
+        image:{type:'jpeg',quality:0.98},
+        html2canvas:{scale:2},
+        jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+        pagebreak:{mode:['avoid-all','css','legacy']}
+      };
+      html2pdf().set(opt).from(element).save();
+    });
+  </script>
+</body>
+</html>
